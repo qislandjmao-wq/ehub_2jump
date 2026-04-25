@@ -1,25 +1,90 @@
 
-Installation information
-=======
+# ehub_2jump - Minecraft 二段跳模组
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+一个为 Minecraft 1.21.1 版本开发的轻量级二段跳模组，基于 NeoForge 加载器构建。
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## 功能特性
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+✨ **完全可控的二段跳**：只有按下跳跃键时才能在空中进行第二次跳跃
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+✨ **精确的按键检测**：使用 NeoForge 的按键事件系统，响应快速且精确
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+✨ **自动状态重置**：接触地面后自动重置二段跳状态，准备下一次跳跃
+
+✨ **多人游戏支持**：客户端处理按键，服务器同步状态，确保多人游戏的正确性
+
+## 安装方法
+
+### 前置要求
+
+- Minecraft 1.21.1
+- NeoForge 加载器（版本 21.0.167 或更高）
+
+### 安装步骤
+
+1. 从 [Releases](https://github.com/Eh_Dpbs/ehub_2jump/releases) 页面下载最新版本的 `ehub_2jump.jar` 文件
+2. 将其放入您的 Minecraft 游戏目录下的 `mods` 文件夹
+3. 启动游戏，确认模组已成功加载
+
+## 使用方法
+
+安装模组后，您可以在游戏中使用以下方式进行二段跳：
+
+1. 正常跳跃（按下跳跃键）
+2. 在空中下落时，再次按下跳跃键即可进行第二次跳跃
+3. 接触地面后，二段跳状态自动重置
+
+## 技术细节
+
+### 核心实现
+
+模组使用以下逻辑实现二段跳：
+
+```
+当玩家按跳跃键时：
+  ├─ 检测玩家是否在空中
+  │  ├─ 是 → 检测玩家是否已使用过二段跳
+  │  │  ├─ 没有 → 触发二段跳
+  │  │  └─ 已有 → 不做任何操作
+  │  └─ 否 → 不做任何操作
+  └─ 当玩家接触地面时 → 重置二段跳状态
+```
+
+### 事件处理
+
+- **客户端**：监听 `InputEvent.Key` 事件，检测跳跃键按下
+- **服务器**：监听 `PlayerTickEvent.Post` 事件，同步二段跳状态
+
+### 数据存储
+
+二段跳状态存储在玩家的持久化数据中，使用键 `doublejump:used`
+
+## 兼容性
+
+| 项目 | 版本 |
+|------|------|
+| Minecraft | 1.21.1 |
+| NeoForge | 21.0.167+ |
+| 加载器 | NeoForge |
+| 环境 | 客户端 + 服务器 |
+
+## 许可证
+
+本项目采用 MIT 许可证。详见 [LICENSE](LICENSE) 文件。
+
+## 反馈与贡献
+
+如果您发现任何问题或有改进建议，欢迎提交 Issue 或 Pull Request！
+
+## 更新日志
+
+### v1.0.0 (2026-04-25)
+
+- ✅ 初始版本发布
+- ✅ 实现基本的二段跳功能
+- ✅ 支持 Minecraft 1.21.1 NeoForge
+- ✅ 客户端按键检测 + 服务器状态同步
+
+## 致谢
+
+感谢 NeoForge 社区提供的优秀开发工具和文档支持。
